@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Line to Life</title>
+
+  <!-- LightGallery CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lightgallery@2.7.1/css/lightgallery-bundle.min.css">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 2rem;
+      background: #f8f8f8;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    .project-menu {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .project-menu .btn {
+      margin: 0 5px;
+      padding: 0.5rem 1rem;
+      border: none;
+      background: #333;
+      color: white;
+      cursor: pointer;
+    }
+
+    .project-menu .btn.active {
+      background: #666;
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .column {
+      flex: 0 0 calc(33.333% - 20px);
+      box-sizing: border-box;
+    }
+
+    .content {
+      background: white;
+      border: 1px solid #ccc;
+      padding: 10px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .content img {
+      width: 100%;
+      height: auto;
+    }
+
+    @media (max-width: 768px) {
+      .column {
+        flex: 0 0 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<section class="projects-section" id="projects">
+  <h2>Projects</h2>
+
+  <div class="project-menu" id="project-menu">
+    <button class="btn active" data-filter="all">All</button>
+    <button class="btn" data-filter="residential">Residential</button>
+    <button class="btn" data-filter="commercial">Commercial</button>
+    <button class="btn" data-filter="institutional">Institutional</button>
+    <button class="btn" data-filter="hospitality">Hospitality</button>
+    <button class="btn" data-filter="cultural">Cultural</button>
+  </div>
+
+  <div class="row" id="project-grid">
+    <div class="column residential">
+      <div class="content" data-project="project1">
+        <img src="images/50-580e.webp" alt="Project 1 Thumbnail">
+        <h4>Project 1</h4>
+      </div>
+    </div>
+    <div class="column commercial">
+      <div class="content" data-project="project2">
+        <img src="images/2024-landscape-lighting-trends-4.png" alt="Project 2 Thumbnail">
+        <h4>Project 2</h4>
+      </div>
+    </div>
+    <div class="column institutional">
+      <div class="content" data-project="project3">
+        <img src="images/cor-ten-steel-artecho_9386.jpg" alt="Project 3 Thumbnail">
+        <h4>Project 3</h4>
+      </div>
+    </div>
+    <div class="column hospitality">
+      <div class="content" data-project="project4">
+        <img src="images/landscape-lighting-trends-3722.jpg" alt="Project 4 Thumbnail">
+        <h4>Project 4</h4>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/lightgallery@2.7.1/lightgallery.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lightgallery@2.7.1/plugins/thumbnail/lg-thumbnail.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lightgallery@2.7.1/plugins/zoom/lg-zoom.umd.min.js"></script>
+
+<script>
+  const projectImages = {
+    project1: [
+      { src: "images/50-580e.webp" },
+      { src: "images/52-552e.webp" },
+      { src: "images/minimalistic outline1.png" },
+      { src: "images/minimalistic outline2.png" }
+    ],
+    project2: [
+      { src: "images/2024-landscape-lighting-trends-4.png" },
+      { src: "images/flagstone-walkway-garden-design_9468.jpg" }
+    ],
+    project3: [
+      { src: "images/cor-ten-steel-artecho_9386.jpg" }
+    ],
+    project4: [
+      { src: "images/landscape-lighting-trends-3722.jpg" },
+      { src: "images/lap-pool-mosaic-tile-design-cipriano-landscape-design_6256.jpg" }
+    ]
+  };
+
+  document.querySelectorAll('.content').forEach(item => {
+    item.addEventListener('click', () => {
+      const project = item.dataset.project;
+      const gallery = lightGallery(item, {
+        dynamic: true,
+        dynamicEl: projectImages[project],
+        plugins: [lgZoom, lgThumbnail],
+        thumbnail: true
+      });
+      gallery.openGallery();
+    });
+  });
+
+  const buttons = document.querySelectorAll('.project-menu .btn');
+  const columns = document.querySelectorAll('#project-grid .column');
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      buttons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const filter = btn.getAttribute('data-filter');
+      columns.forEach(col => {
+        if (filter === 'all' || col.classList.contains(filter)) {
+          col.style.display = 'block';
+        } else {
+          col.style.display = 'none';
+        }
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
