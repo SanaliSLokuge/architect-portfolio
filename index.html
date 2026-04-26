@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Line to Life</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lightgallery@2.7.1/css/lightgallery-bundle.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/roughjs@4.3.1/bundled/rough.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lightgallery@2.7.1/lightgallery.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lightgallery@2.7.1/plugins/thumbnail/lg-thumbnail.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lightgallery@2.7.1/plugins/zoom/lg-zoom.umd.min.js"></script>
+</head>
+<body>
+  <div class="sketch-background">
+    <svg id="blueprint-svg" viewBox="0 0 1400 1000" width="100%" height="100%">   
+      <defs>
+        <marker id="arrow" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#666"/>
+        </marker>
+      </defs>
+
+      <!-- Blueprint lines and shapes -->
+      <path d="M50 50 H750 V550 H50 Z" class="animated-outer-wall" style="animation-delay: 0s" />
+      <path d="M150 150 L200 150 Q300 180 350 250 Q400 300 500 400 L650 450 L650 150 Z" class="animated-path" style="animation-delay: 1s" />
+      <line x1="150" y1="145" x2="655" y2="145" stroke="#666" stroke-width="2" />
+      <line x1="150" y1="145" x2="150" y2="150" stroke="#666" stroke-width="2" />
+      <line x1="655" y1="145" x2="655" y2="450" stroke="#666" stroke-width="2" />
+      <line x1="650" y1="450" x2="655" y2="450" stroke="#666" stroke-width="2" />
+      <path d="M650 200 A50 50 0 0 1 600 150" class="animated-path" style="animation-delay: 2s"/>
+      <path d="M10 200 A50 50 0 0 1 200 600" class="animated-path-circle" style="animation-delay: 2s"/>
+      <path d="M60 60 H740 V540 H60 Z" class="animated-path" stroke="#666" stroke-width="2.8" fill="none"  />
+      <rect x="60" y="280" width="150" height="150" stroke="#666" stroke-width="1.5" fill="none" />
+      <rect x="200" y="50" width="100" height="10" stroke="#666" stroke-width="1.5" fill="none" />
+      <rect x="500" y="200" width="100" height="100" stroke="#666" stroke-width="1.5" fill="none" />
+
+      <!-- Ruler element -->
+      <g transform="translate(440, 150) rotate(90)">
+        <rect x="0" y="0" width="45" height="100" stroke="#666" fill="none" stroke-width="2"/>
+        <line x1="0" y1="20" x2="45" y2="20" stroke="#888" stroke-width="1"/>
+        <line x1="0" y1="40" x2="45" y2="40" stroke="#888" stroke-width="1"/>
+        <line x1="0" y1="60" x2="45" y2="60" stroke="#888" stroke-width="1"/>
+        <line x1="0" y1="80" x2="45" y2="80" stroke="#888" stroke-width="1"/>
+        <line x1="25" y1="90" x2="25" y2="10" stroke="#888" stroke-width="1.5" marker-end="url(#arrow)"/>
+      </g>   
+    </svg>
+  </div>     
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Line to Life</h1>
+      <p>Where imagination becomes form</p>
+      <a href="#projects" class="cta-button">Explore Work</a>
+    </div>
+  </section>
+
+  <div class="foreground-content">
+    <section class="about">
+      <h2>About the Architect</h2>
+      <div class="about-content">
+        <p>This is where your bio or intro text will go. Lorem ipsum dolor sit amet consectetur adipisicing elit...</p>
+        <img src="images/minimalistic outline5.png" alt="Architect Portrait" class="about-image">
+      </div> 
+    </section>
+
+    <section class="projects-section" id="projects">
+      <h2>Projects</h2>
+      <div class="project-menu" id="project-menu">
+        <span class="btn active" data-filter="all">All</span> |
+        <span class="btn" data-filter="residential">Residential</span> |
+        <span class="btn" data-filter="commercial">Commercial</span> |
+        <span class="btn" data-filter="institutional">Institutional</span> |
+        <span class="btn" data-filter="hospitality">Hospitality</span> |
+        <span class="btn" data-filter="cultural">Cultural</span>
+      </div>
+
+      <div class="row" id="project-grid">
+        <!-- Residential -->
+        <div class="column residential">
+          <div id="gallery1" class="gallery-group">
+            <a href="images\WhatsApp Image 2023-09-22 at 22.20.18 (1).jpeg"><img src="images\WhatsApp Image 2023-09-22 at 22.20.18 (1).jpeg" alt="Project 1 Image 1" /></a>
+            <a href="images\WhatsApp Image 2023-09-22 at 22.20.19.jpeg"><img src="images\WhatsApp Image 2023-09-22 at 22.20.19.jpeg" alt="Project 1 Image 2" /></a>
+            <a href="images\WhatsApp Image 2023-09-22 at 22.20.19 (1).jpeg"><img src="images\WhatsApp Image 2023-09-22 at 22.20.19 (1).jpeg" alt="Sketch 1" /></a>
+            <a href="images\WhatsApp Image 2023-09-22 at 22.20.18.jpeg"><img src="images\WhatsApp Image 2023-09-22 at 22.20.18.jpeg" alt="Sketch 2" /></a>
+            <a href="images\WhatsApp Image 2023-09-22 at 22.20.16.jpeg"><img src="images\WhatsApp Image 2023-09-22 at 22.20.16.jpeg" alt="Sketch 2" /></a>
+            <h4>Project 1</h4>
+
+          </div>
+        </div>
+
+        <!-- Commercial -->
+        <div class="column residential">
+          <div id="gallery2" class="gallery-group">
+            <a href="images\WhatsApp Image 2023-09-22 at 22.20.20.jpeg"><img src="images\WhatsApp Image 2023-09-22 at 22.20.20.jpeg" alt="Project 2 Image 1" /></a>
+            <a href="images\WhatsApp Image 2023-09-22 at 22.20.20 (1).jpeg"><img src="images\WhatsApp Image 2023-09-22 at 22.20.20 (1).jpeg" alt="Project 2 Image 2" /></a>
+            <a href="images\WhatsApp Image 2023-09-22 at 22.20.22.jpeg"><img src="images\WhatsApp Image 2023-09-22 at 22.20.22.jpeg" alt="Project 2 Image 2" /></a>
+            <a href="images\WhatsApp Image 2023-09-22 at 22.20.23.jpeg"><img src="images\WhatsApp Image 2023-09-22 at 22.20.23.jpeg" alt="Project 2 Image 3" /></a>
+            <h4>Project 2</h4>
+          </div>
+        </div>
+
+        <!-- Institutional -->
+        <div class="column institutional">
+          <div id="gallery3" class="gallery-group">
+            <a href="images/cor-ten-steel-artecho_9386.jpg"><img src="images/cor-ten-steel-artecho_9386.jpg" alt="Project 3 Image" /></a>
+            <h4>Project 3</h4>
+          </div>
+        </div>
+
+        <!-- Hospitality -->
+        <div class="column institutional">
+          <div id="gallery4" class="gallery-group">
+            <a href="images/landscape-lighting-trends-3722.jpg"><img src="images/landscape-lighting-trends-3722.jpg" alt="Project 4 Image 1" /></a>
+            <a href="images/lap-pool-mosaic-tile-design-cipriano-landscape-design_6256.jpg"><img src="images/lap-pool-mosaic-tile-design-cipriano-landscape-design_6256.jpg" alt="Project 4 Image 2" /></a>
+            <h4>Project 4</h4>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Services Section -->
+<section class="services" data-scroll >
+  <div class="container">
+    <h2 class="text-center mb-4">Services</h2>
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+      <div class="col">
+        <div class="card h-100 border-0 shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">Residential Design</h5>
+            <p class="card-text">Tailored home designs combining function and beauty for modern living.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card h-100 border-0 shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">Commercial Architecture</h5>
+            <p class="card-text">Innovative solutions for workspaces that inspire productivity and style.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card h-100 border-0 shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">Landscape Integration</h5>
+            <p class="card-text">Blending natural environments with architectural vision for seamless harmony.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card h-100 border-0 shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">Restoration Projects</h5>
+            <p class="card-text">Bringing new life to historical structures with a respectful modern touch.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+
+
+<!-- Contact Section -->
+<section class="contact" data-scroll>
+  <h2>Contact</h2>
+  <div class="contact-content">
+    <!-- <form class="contact-form" action="https://formspree.io/f/mrbqnawa" method="post">
+      <input type="text" name="name" placeholder="Your Name" required />
+      <input type="email" name="email" placeholder="Your Email" required />
+      <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form> -->
+    <div class="contact-details">
+      <p>Email: architect@linetolife.com</p>
+      <p>Phone: +1 (234) 567-8901</p>
+      <p>Location: 123 Creative Ave, Imaginary City, XY 00000</p>
+      <iframe src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d7676.338683154011!2d80.20733713436138!3d6.039994343395744!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zNsKwMDInMzYuNiJOIDgwwrAxMicxOS43IkU!5e0!3m2!1sen!2slk!4v1748087690433!5m2!1sen!2slk" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+
+<div class="loader"></div>
+<script>
+  window.addEventListener('load', () => {
+    document.querySelector('.loader').style.opacity = '0';
+    setTimeout(() => {
+      document.querySelector('.loader').style.display = 'none';
+    }, 300);
+  });
+</script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Rough.js drawing
+      const svg = document.getElementById("blueprint-svg");
+      const rc = rough.svg(svg);
+      const drawingSteps = [
+        () => rc.rectangle(200, 50, 100, 10, { stroke: "#666", strokeWidth: 1.5, roughness: 0, fill: 'none' }),
+        () => rc.circle(100, 320, 65, { stroke: "#888", strokeWidth: 1.5, roughness: 1, fill: 'green', fillStyle: 'hachure' }),
+        () => rc.circle(125, 380, 55, { stroke: "#888", strokeWidth: 1.5, roughness: 1, fill: 'green', fillStyle: 'hachure' }),
+        () => rc.rectangle(500, 200, 100, 100, { stroke: "#666", strokeWidth: 1.5, roughness: 0, fill: 'none' })
+      ];
+      drawingSteps.forEach((fn, i) => setTimeout(() => svg.appendChild(fn()), i * 400));
+
+      // Reveal About section
+      const about = document.querySelector('.about-content');
+      const observer = new IntersectionObserver(entries => {
+        if (entries[0].isIntersecting) {
+          about.classList.add('visible');
+          observer.unobserve(about);
+        }
+      }, { threshold: 0.2 });
+      observer.observe(about);
+
+      // LightGallery
+      document.querySelectorAll('.gallery-group').forEach(group => {
+        lightGallery(group, {
+          selector: 'a',
+          plugins: [lgZoom, lgThumbnail],
+          thumbnail: true,
+          controls:false
+        });
+      });
+
+      // Filter projects
+      const buttons = document.querySelectorAll('.project-menu .btn');
+      const columns = document.querySelectorAll('#project-grid .column');
+      // Show residential projects by default
+      const defaultFilter = 'residential';
+      columns.forEach(col => {
+        if (col.classList.contains(defaultFilter)) {
+          col.style.display = 'block';
+          // trigger the fade-in
+          requestAnimationFrame(() => col.classList.add('visible'));
+        } else {
+          col.style.display = 'none';
+          col.classList.remove('visible');
+        }
+      });
+
+// Set the correct button active
+buttons.forEach(btn => {
+  btn.classList.toggle('active', btn.dataset.filter === defaultFilter);
+});
+
+
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          buttons.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const filter = btn.getAttribute('data-filter');
+          columns.forEach(col => {
+            if (filter === 'all' || col.classList.contains(filter)) {
+              col.style.display = 'block';
+              // Trigger fade-in effect
+              setTimeout(() => col.classList.add('visible'), 10);
+            } else {
+              col.classList.remove('visible');
+              col.style.display = 'none';
+            }
+          });
+        });
+      });
+    });
+
+
+  const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.setAttribute('data-scroll', 'in');
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('[data-scroll]').forEach(el => {
+      observer.observe(el);
+  });
+
+  </script>
+</body>
+</html>
